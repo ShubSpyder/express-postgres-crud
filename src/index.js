@@ -8,7 +8,8 @@ import userRoutes from "./routes/userRoutes.js";
 const app = express();
 
 import pool from "./config/db.js";
-import {errorHandler} from "./middlewares/errorHandler.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import { createUserTable } from "./data/createUserTable.js";
 
 const port = process.env.PORT || 5000;
 
@@ -30,15 +31,17 @@ app.get("/", async (req, res) => {
   }
 });
 
-app.get('/test-throw', (req, res) => {
-  throw new Error('Synchronous throw test');
+app.get("/test-throw", (req, res) => {
+  throw new Error("Synchronous throw test");
 });
-
 
 app.use("/api", userRoutes);
 
 //Error handling middleware
 app.use(errorHandler);
+
+//create table if not exists
+createUserTable();
 
 //test pg connection
 pool.connect((err, client, release) => {

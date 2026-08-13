@@ -1,15 +1,24 @@
-import express from 'express';
+import express from "express";
+import { validateUserInput } from "../middlewares/inputValidator.js";
+
+import {
+  createUser,
+  getAllUsers,
+  getUserById,
+  updateUser,
+  deleteUser,
+} from "../controllers/usersController.js";
 
 const router = express.Router();
 
-// router.post("/users", createUser);
+router.post("/user", validateUserInput, createUser);
 
-// router.get("/users", getAllUsers);
+router.get("/users", getAllUsers);
 
-// router.get("/users/:id", getUserById);
+router.get("/user/:id", getUserById);
 
-// router.put("/users/:id", updateUser);
+router.put("/user/:id", validateUserInput, updateUser);
 
-// router.delete("/users/:id", deleteUser);
+router.delete("/user/:id", deleteUser);
 
 export default router;
